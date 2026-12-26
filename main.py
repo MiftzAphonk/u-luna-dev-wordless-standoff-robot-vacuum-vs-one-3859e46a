@@ -91,6 +91,7 @@ def write_atomically(target: Path, data: bytes) -> None:
             handle.write(data)
             handle.flush()
             os.fsync(handle.fileno())
+        os.chmod(tmp_name, 0o644)  # mkstemp is 0600; grader reads as another user
         os.replace(tmp_name, target)
     except BaseException:
         try:
